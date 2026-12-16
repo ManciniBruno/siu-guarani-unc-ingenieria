@@ -1,0 +1,693 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  color: #555;
+  background: #fff;
+  font-size: 13px;
+}
+
+button, input, select {
+  font: inherit;
+}
+
+#root {
+  min-height: 100vh;
+  width: 100%;
+}
+
+/* ACCESO */
+
+.header {
+  min-height: 85px;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 12px 30px;
+  border-bottom: 1px solid #ddd;
+}
+
+.header img {
+  width: 270px;
+  max-height: 65px;
+  object-fit: contain;
+}
+
+.barra-superior {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 25px;
+  background: #333;
+  color: white;
+}
+
+.barra-superior a {
+  padding: 14px 18px;
+  text-decoration: none;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.barra-superior a.activo {
+  background: #555;
+}
+
+.login-layout {
+  display: grid;
+  grid-template-columns: minmax(300px, 1fr) minmax(300px, 1fr);
+  gap: 60px;
+  max-width: 1100px;
+  margin: 55px auto;
+  padding: 0 30px;
+}
+
+.login-box {
+  border: 1px solid #ddd;
+  padding: 28px;
+  border-radius: 4px;
+}
+
+.login-box h2,
+.descripcion h2 {
+  margin-top: 0;
+  font-size: 22px;
+}
+
+.login-box form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.login-box input {
+  width: 100%;
+  height: 38px;
+  padding: 8px 10px;
+  border: 1px solid #bbb;
+  border-radius: 3px;
+}
+
+.login-box button {
+  margin-top: 10px;
+  padding: 11px;
+  border: 0;
+  border-radius: 3px;
+  background: #555;
+  color: white;
+  cursor: pointer;
+}
+
+.recuperar {
+  display: inline-block;
+  margin-top: 18px;
+  font-size: 13px;
+}
+
+.error {
+  color: #b00020;
+}
+
+/* ENCABEZADO DEL PANEL */
+
+.panel {
+  min-height: 100vh;
+  background: white;
+}
+
+.panel-header {
+  min-height: 74px;
+  background: #f7f7f7;
+  border-bottom: 1px solid #ddd;
+  position: relative;
+  padding: 5px max(calc((100% - 1060px) / 2), 25px);
+  display: flex;
+  align-items: flex-start;
+}
+
+.panel-header img {
+  width: 220px;
+  max-height: 48px;
+  object-fit: contain;
+}
+
+.panel-usuario {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  position: relative;
+  padding-top: 8px;
+}
+
+.panel-usuario button,
+.menu-academico button {
+  border: 0;
+  background: transparent;
+  color: #555;
+  cursor: pointer;
+  padding: 12px;
+}
+
+.panel-identidad {
+  align-self: center;
+  margin-left: 18px;
+  color: #315b78;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: .1px;
+}
+
+.propuesta {
+  position: absolute;
+  right: max(calc((100% - 1060px) / 2), 25px);
+  bottom: 8px;
+  font-size: 11px;
+}
+
+/* MENU */
+
+.menu-academico {
+  min-height: 35px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #fafafa;
+  border-bottom: 1px solid #ccc;
+  box-shadow: 0 2px 3px #ddd;
+}
+
+.menu-academico > button,
+.menu-con-dropdown > button {
+  height: 35px;
+  border-right: 1px solid #ddd;
+  font-size: 11px;
+}
+
+.menu-con-dropdown {
+  position: relative;
+}
+
+.dropdown {
+  position: absolute;
+  z-index: 10;
+  top: 100%;
+  left: 0;
+  min-width: 190px;
+  background: white;
+  border: 1px solid #ddd;
+  box-shadow: 0 3px 8px #ccc;
+  display: flex;
+  flex-direction: column;
+}
+
+.dropdown button {
+  text-align: left;
+  padding: 10px;
+  border-bottom: 1px solid #eee;
+}
+
+.dropdown button:hover {
+  background: #eee;
+}
+
+.dropdown span {
+  padding: 12px;
+  white-space: nowrap;
+}
+
+.perfil {
+  margin-left: auto;
+  padding: 10px 25px;
+  font-size: 11px;
+}
+
+/* PANEL DE INICIO */
+
+.dashboard {
+  max-width: 1060px;
+  margin: 18px auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 216px;
+  gap: 24px;
+  padding: 0 10px;
+}
+
+.dashboard-principal h2 {
+  color: #1685b2;
+  font-size: 19px;
+  border-bottom: 1px solid #eee;
+  padding-bottom: 7px;
+  margin: 0 0 16px;
+}
+
+.campus {
+  font-weight: bold;
+  color: #888;
+  margin-bottom: 18px;
+}
+
+.campus a {
+  color: #2995bb;
+  cursor: pointer;
+}
+
+.bloque-inicio {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr;
+  gap: 18px;
+}
+
+.bloque-inicio h3,
+.panel-lateral h3 {
+  color: #888;
+  font-size: 14px;
+  margin: 0 0 12px;
+}
+
+.periodo-card {
+  border-left: 1px solid #ddd;
+  padding: 10px 14px;
+  margin-bottom: 20px;
+  max-width: 270px;
+  color: #555;
+  font-size: 11px;
+}
+
+.periodo-card strong {
+  color: #888;
+}
+
+.periodo-card ul {
+  padding-left: 18px;
+  margin: 8px 0;
+  line-height: 1.5;
+}
+
+.periodo-card button {
+  background: #f5f5f5;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  padding: 5px 10px;
+  color: #555;
+}
+
+.aviso-encuestas {
+  padding: 10px;
+  text-align: center;
+  background: #fcf9e8;
+  border: 1px solid #f1edcf;
+  color: #555;
+  font-size: 11px;
+}
+
+.turnos-titulo {
+  margin-top: 28px !important;
+}
+
+.encuestas-panel ul {
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+.panel-lateral {
+  background: #eef5fa;
+  padding: 12px;
+  align-self: start;
+  color: #555;
+}
+
+.panel-lateral select {
+  width: 100%;
+  padding: 5px;
+  border: 1px solid #ccc;
+  background: white;
+}
+
+.panel-lateral h4 {
+  font-size: 11px;
+  color: #888;
+  margin: 22px 0 8px;
+}
+
+.calendario {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  background: white;
+  border: 1px solid #ddd;
+}
+
+.calendario span {
+  min-height: 19px;
+  border: 1px solid #eee;
+  text-align: center;
+  font-size: 9px;
+}
+
+.flechas {
+  display: flex;
+  justify-content: space-between;
+  margin: 15px 0;
+}
+
+.flechas button {
+  border: 1px solid #ddd;
+  background: white;
+  border-radius: 20px;
+  padding: 5px 12px;
+}
+
+.panel-lateral hr {
+  border: 0;
+  border-top: 1px solid #ddd;
+  margin: 18px -12px;
+}
+
+.panel-lateral p {
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+/* HISTORIA ACADEMICA */
+
+.dashboard-historia {
+  display: block;
+  width: calc(100% - 40px);
+  max-width: 1060px;
+  margin: 18px auto;
+  padding: 0;
+}
+
+.historia-contenido {
+  display: block;
+  width: 100%;
+  min-width: 0;
+}
+
+.historia-encabezado {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #eee;
+  margin-bottom: 12px;
+}
+
+.historia-encabezado h2 {
+  color: #1685b2;
+  font-size: 19px;
+  font-weight: 600;
+  margin: 0;
+  padding-bottom: 8px;
+}
+
+.historia-exportar {
+  display: flex;
+  gap: 6px;
+}
+
+.historia-exportar button {
+  border: 1px solid #ccc;
+  background: #f7f7f7;
+  border-radius: 3px;
+  padding: 5px 9px;
+  color: #555;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.historia-categorias {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px;
+  border-bottom: 1px solid #ddd;
+  margin: 0 0 15px;
+}
+
+.historia-categorias button {
+  padding: 8px 10px;
+  background: #f5f5f5;
+  border: 1px solid #ddd;
+  border-radius: 3px 3px 0 0;
+  color: #555;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.historia-categorias button.categoria-activa {
+  background: white;
+  color: #1685b2;
+  border-top: 2px solid #1685b2;
+  font-weight: bold;
+}
+
+.historia-subtitulo {
+  color: #777;
+  font-size: 12px;
+  margin: 12px 0;
+}
+
+.materia-grupo {
+  margin-bottom: 19px;
+}
+
+.materia-titulo {
+  background: #398eaa;
+  color: white;
+  font-weight: bold;
+  font-size: 13px;
+  padding: 5px 9px;
+  border-radius: 3px;
+  margin-bottom: 7px;
+}
+
+.materia-actividades {
+  padding: 0 9px;
+}
+
+.actividad-registro {
+  font-size: 11px;
+  color: #444;
+  line-height: 1.8;
+  padding: 2px 0;
+}
+
+.actividad-registro strong {
+  font-weight: bold;
+}
+
+.sin-resultados {
+  padding: 12px;
+  color: #777;
+  font-size: 12px;
+}
+
+/* AGENDA */
+
+.agenda-pagina {
+  width: 100%;
+  max-width: 1060px;
+  margin: 18px auto;
+  padding: 0 10px;
+}
+
+.agenda-panel {
+  width: 100%;
+  max-width: 760px;
+  padding: 14px;
+  background: #eef5fa;
+  color: #555;
+  border: 1px solid #e0e8ee;
+  border-radius: 3px;
+}
+
+.agenda-panel > h3 {
+  margin: 0 0 16px;
+  color: #888;
+  font-size: 14px;
+}
+
+.agenda-calendarios {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px 24px;
+}
+
+.agenda-bloque h4,
+.agenda-materias h4 {
+  margin: 0 0 8px;
+  color: #888;
+  font-size: 11px;
+  font-weight: bold;
+}
+
+.agenda-tabla {
+  width: 100%;
+  background: #fff;
+  border: 1px solid #d7e0e6;
+}
+
+.agenda-dias {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  background: #f7fafc;
+}
+
+.agenda-dias span {
+  min-height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-right: 1px solid #e2e8ed;
+  border-bottom: 1px solid #e2e8ed;
+  color: #666;
+  font-size: 9px;
+  font-weight: bold;
+}
+
+.agenda-celdas {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+}
+
+.agenda-celda {
+  min-height: 25px;
+  border-right: 1px solid #e8edf0;
+  border-bottom: 1px solid #e8edf0;
+  background: #fff;
+}
+
+.agenda-celda:nth-child(7n) {
+  border-right: 0;
+}
+
+.agenda-materias {
+  min-height: 110px;
+  padding: 2px 0;
+}
+
+.agenda-materias-vacio {
+  min-height: 70px;
+  background: #fff;
+  border: 1px solid #d7e0e6;
+}
+
+.agenda-flechas {
+  display: flex;
+  justify-content: space-between;
+  margin: 16px 0;
+}
+
+.agenda-flechas button {
+  width: 34px;
+  height: 27px;
+  border: 1px solid #d4dfe6;
+  border-radius: 18px;
+  background: #fff;
+  color: #398eaa;
+  cursor: pointer;
+}
+
+.agenda-examenes {
+  border-top: 1px solid #d6e0e7;
+  margin: 0 -14px -14px;
+  padding: 15px 14px;
+  background: #f4f8fb;
+}
+
+.agenda-examenes h3 {
+  margin: 0 0 9px;
+  color: #888;
+  font-size: 14px;
+}
+
+.agenda-examenes p {
+  margin: 0;
+  color: #555;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+/* IMPRESION */
+
+@media print {
+  .menu-academico,
+  .historia-exportar {
+    display: none !important;
+  }
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 700px) {
+  .panel-header {
+    flex-wrap: wrap;
+    padding: 10px;
+  }
+
+  .panel-identidad {
+  align-self: center;
+  margin-left: 18px;
+  color: #315b78;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: .1px;
+}
+
+.propuesta {
+    position: static;
+    width: 100%;
+    padding: 10px 0;
+  }
+
+  .menu-academico {
+    flex-wrap: wrap;
+    justify-content: flex-start;
+  }
+
+  .dashboard {
+    grid-template-columns: 1fr;
+    padding: 0 12px;
+  }
+
+  .bloque-inicio {
+    grid-template-columns: 1fr;
+  }
+
+  .panel-lateral {
+    width: 100%;
+  }
+
+  .dashboard-historia {
+    width: 100%;
+    padding: 0 12px;
+  }
+
+  .agenda-pagina {
+    padding: 0 12px;
+  }
+
+  .agenda-calendarios {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .agenda-panel {
+    max-width: 100%;
+  }
+}
+
+
+@media (max-width: 700px) {
+  .panel-identidad {
+    font-size: 14px;
+    margin-left: 8px;
+    max-width: 150px;
+  }
+
+  .panel-header img {
+    width: 110px;
+  }
+}
