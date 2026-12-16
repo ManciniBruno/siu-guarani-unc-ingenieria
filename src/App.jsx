@@ -1,3 +1,4 @@
+
 import { useState } from 'react'
 import './App.css'
 
@@ -89,7 +90,7 @@ function App() {
   const ingresar = (e) => {
     e.preventDefault()
 
-    if (usuario === 'bruno.demo' && contrasena === 'demo2026') {
+    if (usuario === 'bruno.mancini' && contrasena === 'demo2026') {
       setLogueado(true)
       setError('')
     } else {
