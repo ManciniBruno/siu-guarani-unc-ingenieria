@@ -3,20 +3,20 @@ import { useState } from 'react'
 import './App.css'
 
 const materiasAprobadas = [
-  ['00900', 'Álgebra', 'Final', '8'],
-  ['00901', 'Análisis Matemático I', 'Final', '7'],
-  ['02075', 'Arquitectura de Computadoras I', 'Promocionado', '8'],
-  ['02001', 'Inglés I', 'Libre', '9'],
-  ['02076', 'Programación I', 'Promocionado', '7'],
-  ['02004', 'Inglés II', 'Libre', '7'],
-  ['00905', 'Matemática Discreta', 'Promocionado', '7'],
-  ['02077', 'Programación II', 'Final', '8'],
-  ['00912', 'Sistemas Operativos', 'Promocionado', '8'],
-  ['00906', 'Algoritmos y Estructuras de Datos I', 'Final', '7'],
-  ['00903', 'Geometría Analítica', 'Promocionado', '8'],
-  ['00908', 'Lógica', 'Promocionado', '7'],
-  ['00911', 'Algoritmos y Estructuras de Datos II', 'Promocionado', '7'],
-  ['00916', 'Ingeniería de Software I', 'Promocionado', '9'],
+  ['00900', 'Álgebra', 'Examen', '8 (Ocho)'],
+  ['00901', 'Análisis Matemático I', 'Examen final', '7 (Siete)'],
+  ['02075', 'Arquitectura de Computadoras I', 'Promoción', '8 (Ocho)'],
+  ['02001', 'Inglés I', 'Examen', '9 (Nueve)'],
+  ['02076', 'Programación I', 'Promoción', '7 (Siete)'],
+  ['02004', 'Inglés II', 'Examen', '7 (Siete)'],
+  ['00905', 'Matemática Discreta', 'Promoción', '7 (Siete)'],
+  ['02077', 'Programación II', 'Examen', '8 (Ocho)'],
+  ['00912', 'Sistemas Operativos', 'Promoción', '8 (Ocho)'],
+  ['00906', 'Algoritmos y Estructuras de Datos I', 'Examen', '7 (Siete)'],
+  ['00903', 'Geometría Analítica', 'Promoción', '8 (Ocho)'],
+  ['00908', 'Lógica', 'Promoción', '7 (Siete)'],
+  ['00911', 'Algoritmos y Estructuras de Datos II', 'Promoción', '7 (Siete)'],
+  ['00916', 'Ingeniería de Software I', 'Promoción', '8 (Ocho)'],
 ]
 
 const cursadasAprobadas = materiasAprobadas.filter(
@@ -25,24 +25,53 @@ const cursadasAprobadas = materiasAprobadas.filter(
 
 const historiaCompleta = [
   ['00900', 'Álgebra', 'Regularidad', ''],
-  ['00900', 'Álgebra', 'Examen final', '8 (Ocho)'],
+  ['00900', 'Álgebra', 'Examen', '8 (Ocho) - Aprobado'],
+
   ['00901', 'Análisis Matemático I', 'Regularidad', ''],
-  ['00901', 'Análisis Matemático I', 'Examen final', '7 (Siete)'],
-  ['02075', 'Arquitectura de Computadoras I', 'Promocionado', '8 (Ocho)'],
-  ['02001', 'Inglés I', 'Examen libre', '9 (Nueve)'],
-  ['02076', 'Programación I', 'Promocionado', '7 (Siete)'],
-  ['02004', 'Inglés II', 'Examen libre', '7 (Siete)'],
-  ['00905', 'Matemática Discreta', 'Promocionado', '7 (Siete)'],
-  ['02077', 'Programación II', 'Examen final', '8 (Ocho)'],
-  ['00912', 'Sistemas Operativos', 'Promocionado', '8 (Ocho)'],
-  ['00906', 'Algoritmos y Estructuras de Datos I', 'Examen final', '7 (Siete)'],
-  ['00903', 'Geometría Analítica', 'Promocionado', '8 (Ocho)'],
-  ['02016', 'Inglés III', 'Regularidad abandonada', ''],
-  ['00908', 'Lógica', 'Promocionado', '7 (Siete)'],
-  ['00911', 'Algoritmos y Estructuras de Datos II', 'Promocionado', '7 (Siete)'],
-  ['00916', 'Ingeniería de Software I', 'Promocionado', '9 (Nueve)'],
+  ['00901', 'Análisis Matemático I', 'Examen final', '7 (Siete) - Aprobado'],
+
+  ['02075', 'Arquitectura de Computadoras I', 'Promocionado', ''],
+  ['02075', 'Arquitectura de Computadoras I', 'Promoción', '8 (Ocho) - Aprobado'],
+
+  ['02001', 'Inglés I', 'Libre', ''],
+  ['02001', 'Inglés I', 'Examen', '9 (Nueve) - Aprobado'],
+
+  ['02076', 'Programación I', 'Promocionado', ''],
+  ['02076', 'Programación I', 'Promoción', '7 (Siete) - Aprobado'],
+
+  ['02004', 'Inglés II', 'Libre', ''],
+  ['02004', 'Inglés II', 'Examen', '7 (Siete) - Aprobado'],
+
+  ['00905', 'Matemática Discreta', 'Promocionado', ''],
+  ['00905', 'Matemática Discreta', 'Promoción', '7 (Siete) - Aprobado'],
+
+  ['02077', 'Programación II', 'Regularidad', ''],
+  ['02077', 'Programación II', 'Examen', '8 (Ocho) - Aprobado'],
+
+  ['00912', 'Sistemas Operativos', 'Promocionado', ''],
+  ['00912', 'Sistemas Operativos', 'Promoción', '8 (Ocho) - Aprobado'],
+
+  ['00906', 'Algoritmos y Estructuras de Datos I', 'Regularidad', ''],
+  ['00906', 'Algoritmos y Estructuras de Datos I', 'Examen', '7 (Siete) - Aprobado'],
+
+  ['00903', 'Geometría Analítica', 'Promocionado', ''],
+  ['00903', 'Geometría Analítica', 'Promoción', '8 (Ocho) - Aprobado'],
+
+  ['02016', 'Inglés III', 'Regularidad abandono', ''],
+  ['02016', 'Inglés III', 'Abandono', ''],
+
+  ['00908', 'Lógica', 'Promocionado', ''],
+  ['00908', 'Lógica', 'Promoción', '7 (Siete) - Aprobado'],
+
+  ['00911', 'Algoritmos y Estructuras de Datos II', 'Promocionado', ''],
+  ['00911', 'Algoritmos y Estructuras de Datos II', 'Promoción', '7 (Siete) - Aprobado'],
+
+  ['00916', 'Ingeniería de Software I', 'Promocionado', ''],
+  ['00916', 'Ingeniería de Software I', 'Promoción', '8 (Ocho) - Aprobado'],
+
   ['02078', 'Matemática para Computación', 'Regularidad', ''],
-  ['02078', 'Matemática para Computación', 'Examen final', '5 (Cinco)'],
+  ['02078', 'Matemática para Computación', 'Examen final', '5 (Cinco) - Reprobado'],
+
   ['00917', 'Redes de Computadoras', 'Regularidad', ''],
 ]
 
@@ -90,7 +119,10 @@ function App() {
   const ingresar = (e) => {
     e.preventDefault()
 
-    if (usuario === 'bruno.mancini' && contrasena === 'demo2026') {
+    if (
+      usuario.trim() === 'bruno.mancini' &&
+      contrasena === 'unc124578'
+    ) {
       setLogueado(true)
       setError('')
     } else {
@@ -138,26 +170,24 @@ function App() {
       grupos.get(codigo).registros.push({ condicion, nota })
     })
 
-    const gruposOrdenados = Array.from(grupos.values())
-
     return (
       <div className="historia-registros">
-        {gruposOrdenados.map((grupo) => (
+        {Array.from(grupos.values()).map((grupo) => (
           <article className="materia-grupo" key={grupo.codigo}>
             <div className="materia-titulo">
               {grupo.materia} ({grupo.codigo})
             </div>
 
             <div className="materia-actividades">
-              <div className="actividad-registro">
-                {grupo.registros.map((registro, index) => (
-                  <span key={`${grupo.codigo}-${index}`}>
-                    {index > 0 ? ' · ' : ''}
-                    <strong>{registro.condicion}</strong>
-                    {registro.nota ? ` - ${registro.nota}` : ''}
-                  </span>
-                ))}
-              </div>
+              {grupo.registros.map((registro, index) => (
+                <div
+                  className="actividad-registro"
+                  key={`${grupo.codigo}-${index}`}
+                >
+                  <strong>{registro.condicion}</strong>
+                  {registro.nota ? ` - ${registro.nota}` : ''}
+                </div>
+              ))}
             </div>
           </article>
         ))}
