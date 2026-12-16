@@ -691,3 +691,26 @@ button, input, select {
     width: 110px;
   }
 }
+
+
+/* El logo del encabezado funciona como acceso al inicio */
+.logo-inicio {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.logo-inicio img {
+  display: block;
+}
+
+.logo-inicio:focus-visible {
+  outline: 2px solid #2d7895;
+  outline-offset: 4px;
+  border-radius: 3px;
+}

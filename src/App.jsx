@@ -205,11 +205,15 @@ function App() {
   return (
     <div className="panel">
       <header className="panel-header">
-        <img src="/logo-uncuyo.webp.png" alt="Logo de referencia" />
-
-        <div className="panel-identidad">
-          <strong>SIU Guaraní UNC Ingeniería</strong>
-        </div>
+        <button
+          type="button"
+          className="logo-inicio"
+          onClick={() => abrirSeccion('Inicio')}
+          aria-label="Volver al inicio"
+          title="Volver al inicio"
+        >
+          <img src="/logo-uncuyo.webp.png" alt="Inicio" />
+        </button>
 
         <div className="panel-usuario">
           <span>✉ 0</span>
